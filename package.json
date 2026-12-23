@@ -1,0 +1,11 @@
+{
+  "name": "glassbloom",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "维度花房 — 把手伸进屏幕，取一点不可能。一个从屏幕里取物、以三缕概念种出宇宙的原创互动玩具。",
+  "scripts": {
+    "test": "node tests/game.test.js"
+  },
+  "license": "MIT"
+}

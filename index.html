@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#12302b" />
+    <meta
+      name="description"
+      content="维度花房 · Glassbloom — 把手伸进屏幕，取一点不可能。从十二块屏幕里任取三样概念，投进花苞，种出只属于你的小宇宙；再决定要不要观测明天。"
+    />
+    <title>维度花房 · Glassbloom — 把手伸进屏幕，取一点不可能</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-grain" aria-hidden="true"></div>
+    <div class="page-glow page-glow--one" aria-hidden="true"></div>
+    <div class="page-glow page-glow--two" aria-hidden="true"></div>
+    <div class="side-scribble side-scribble--left" aria-hidden="true">GLASSBLOOM · 屏中取物实验室 · OPEN TONIGHT</div>
+    <div class="side-scribble side-scribble--right" aria-hidden="true">TAKE A LITTLE IMPOSSIBLE THING HOME.</div>
+
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="维度花房首页">
+        <img class="brand-mark" src="./assets/favicon.svg" width="46" height="46" alt="" />
+        <span class="brand-copy"><strong>维度花房</strong><small>GLASSBLOOM</small></span>
+      </a>
+      <div class="permit-pill"><i aria-hidden="true"></i>隔屏取物许可<span>No. 001 · 有效</span></div>
+      <nav class="topbar-nav" aria-label="页面导航">
+        <button class="top-link" id="manualBtn" type="button">花房手记 <span aria-hidden="true">?</span></button>
+        <a class="top-link top-link--source" href="https://github.com/Mhnecraot/glassbloom">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero-main">
+          <p class="hero-kicker"><span>OPEN TONIGHT</span> 屏中取物实验室 · 今夜只开一朵花</p>
+          <h1 id="heroTitle">把手伸进屏幕，<br /><em>取一点不可能。</em><span class="hero-star" aria-hidden="true">✦</span></h1>
+          <p class="hero-sub">你刚获得一种不讲道理的能力：隔着屏幕，就能把里面的东西拿出来。更不讲道理的是——它们的能力在这里也算数。别急着拯救世界，先摘三样，种一朵自己的宇宙。</p>
+        </div>
+        <aside class="hero-recipe" aria-label="今夜配方">
+          <span class="recipe-star" aria-hidden="true">✦</span>
+          <p class="recipe-kicker">TONIGHT'S RECIPE · 今夜配方</p>
+          <ol>
+            <li><span class="recipe-no">01</span><div><b>伸手</b><small>从十二块屏幕里，任取三样。</small></div></li>
+            <li><span class="recipe-no">02</span><div><b>投喂</b><small>把它们放进花苞；不喜欢就放回去。</small></div></li>
+            <li><span class="recipe-no">03</span><div><b>盛开</b><small>等一朵只属于你的宇宙，从花心掉出来。</small></div></li>
+          </ol>
+          <p class="recipe-foot">附赠：一片还没被观测的概率云。</p>
+        </aside>
+      </section>
+
+      <section class="atelier" id="atelier" aria-label="屏中取物与维度花房">
+        <section class="screen-shelf" aria-labelledby="shelfTitle">
+          <header class="shelf-head">
+            <div>
+              <p class="section-kicker">THE GLASS SHELF · 十二块屏幕</p>
+              <h2 id="shelfTitle">每块屏幕后面，都住着一条设定。</h2>
+            </div>
+            <div class="shelf-status">
+              <span>花苞里已有 <b id="shelfCount">0</b> / 3</span>
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>按住拖进花房，或直接点一下</span>
+            </div>
+          </header>
+          <div class="screen-grid" id="screenGrid" role="group" aria-label="十二块等待被伸手的屏幕"></div>
+        </section>
+
+        <aside class="bloom-panel" id="bloomZone" aria-labelledby="bloomTitle">
+          <header class="bloom-head">
+            <div>
+              <p class="bloom-kicker">THE BLOOM · 维度之花</p>
+              <h2 id="bloomTitle">让它开成，一个世界。</h2>
+            </div>
+            <span class="slot-count" id="slotCount">0 / 3</span>
+          </header>
+          <div class="bloom-stage">
+            <svg class="bloom-flower" id="bloomSvg" viewBox="0 0 420 420" role="img" aria-label="一朵合拢等待概念的花苞"></svg>
+          </div>
+          <div class="bloom-slots" id="bloomSlots" aria-label="花苞里的三缕概念"></div>
+          <p class="bloom-hint" id="bloomHint">从屏幕里任取三样东西，投进这间花房。</p>
+          <button class="bloom-btn" id="bloomBtn" type="button" disabled><span id="bloomBtnText">再摘 3 样，花苞才会醒</span><span class="bloom-btn-arrow" id="bloomBtnArrow" aria-hidden="true">→</span></button>
+        </aside>
+      </section>
+
+      <section class="universe" id="universeReveal" hidden aria-labelledby="universeTitle"></section>
+
+      <section class="field-notes" aria-labelledby="notesTitle">
+        <header class="notes-head">
+          <div>
+            <p class="section-kicker">FIELD NOTES · 花房手记</p>
+            <h2 id="notesTitle">这不只是“拥有超能力”的说明书。</h2>
+          </div>
+          <p>原对话从「能从屏幕里取出物品」一路聊到唯一时间线、二向箔、维度之花，最后停在灵魂与自我意识。我们没有替它写成答案，而是把它做成了一个小小的幻想实验室：<b>把“如果”变成“我试一下”。</b></p>
+        </header>
+        <div class="notes-grid">
+          <article class="note-card note-card--sun">
+            <span class="note-index">01 / 取物</span>
+            <h3>屏幕不是容器，是一扇门。</h3>
+            <p>一开始只是取出一张纸、一块宝石；后来变成“概念提取与绝对赋予”。真正被拿出来的从来不是物品，而是它背后的<b>设定</b>。这里，十二种设定被做成了十二件可以摘的东西。</p>
+          </article>
+          <article class="note-card note-card--cloud">
+            <span class="note-index">02 / 时间</span>
+            <h3>能看见未来，不代表该打开它。</h3>
+            <p>在唯一时间线里，过去是定稿，未来却是一片还在争论的概率云；全知会把它坍缩成一条钢轨。所以这里只给<b>一次观测机会</b>——读完，就再也回不到那片云。</p>
+          </article>
+          <article class="note-card note-card--ember">
+            <span class="note-index">03 / 升起</span>
+            <h3>二向箔的余烬，也可以用来种花。</h3>
+            <p>被压成画的太阳，也可以是一页会发光的书签；维度跌落的反面，不必只是武器。在这里，“二维世界的余烬”是一件<b>造世材料</b>，和另两缕概念一起长出一朵新的宇宙。</p>
+          </article>
+          <article class="note-card note-card--sprout">
+            <span class="note-index">04 / 自我</span>
+            <h3>别急着把灵魂装进容器。</h3>
+            <p>原对话把维度之花看作注入能量、生命、秩序与自我的容器；但我们觉得，会拒绝融合的自由、会犯错的自我和一句「我累了」同样重要。于是有了<b>不融之露</b>和刚好够用的晚安。</p>
+          </article>
+        </div>
+        <div class="source-strip">
+          <span class="source-label">灵感来源</span>
+          <div>
+            <p>来自 Mhnecraot 与 DeepSeek 的一次长谈：<a href="https://chat.deepseek.com/share/x190yii2p5lhdk2sef" target="_blank" rel="noopener noreferrer">《假设一个普通人得到能从屏幕中取出物品的能力……》 ↗</a></p>
+            <small>对话中提到的作品只作为设定思辨的引子；本项目的名称、插画、文案、玩法与代码均为原创，不含任何受版权保护的作品素材。花房也不会真的取走你的任何东西。</small>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>维度花房 · Glassbloom © 2026 Mhnecraot · 一个关于好奇、克制与一点点温柔的虚构玩具。</span>
+      <span>纯前端 · 零依赖 · 无追踪 · <a href="https://github.com/Mhnecraot/glassbloom">源代码</a></span>
+    </footer>
+
+    <dialog class="manual-dialog" id="manualDialog" aria-labelledby="manualTitle">
+      <div class="manual-paper">
+        <button class="dialog-close" id="manualClose" type="button" aria-label="关闭花房手记">×</button>
+        <p class="section-kicker">GLASSBLOOM · 花房手记</p>
+        <h2 id="manualTitle">欢迎光临，<br />今晚只开一朵花。</h2>
+        <ol class="manual-list">
+          <li><b>从屏幕里取物。</b>墙上是十二块屏幕，每一块后面都住着一条“设定”。把鼠标按在屏幕上，拖进右边的花苞；或者直接点一下、按回车。手机上也可以轻点取物。取出来的东西，它的能力在这里作数。</li>
+          <li><b>花苞只抱三缕概念。</b>选满三次后，花苞就抱不动更多了。点花苞里的概念标签，或再点一次屏幕上的空壳，可以把它放回屏幕。挑选顺序不限，宇宙会按自己的方式把它们编成一个名字。</li>
+          <li><b>让维度之花盛开。</b>三缕概念到齐，按下按钮。花会开成这个宇宙的样子，花心会掉出一张宇宙切片：名字、三条基本法，以及一颗属于你的星星。</li>
+          <li><b>你可以偷看一次未来。</b>观测前，明天是一团还在争论的光；观测后，它变成一句很确定的预言。你得到确定性，也失去一片概率云。只是一点小好奇，花房不会收利息。</li>
+        </ol>
+        <p class="manual-note">这是一个纯虚构的互动玩具：屏幕取物只发生在网页里。灵感来自一次关于「屏幕取物、唯一时间线、二向箔与维度之花」的对话；所有画面与文字均为原创，不包含任何受版权保护的作品素材。</p>
+        <button class="manual-ok" id="manualCloseBottom" type="button"><span>知道了，去看看十二块屏幕</span><span aria-hidden="true">→</span></button>
+      </div>
+    </dialog>
+
+    <div class="drag-mote" id="dragMote" aria-hidden="true"></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="sr-only" id="liveRegion" aria-live="polite"></div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
